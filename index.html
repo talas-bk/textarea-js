@@ -20,30 +20,29 @@
 
         .start-typing {
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
             width: 450px;
             height: 200px;
-            padding: 15px;
             border: 1px solid black;
-            border-radius: 10px;
             width: min(50%,70rem);
+               border-radius: 10px;
+            padding: 20px;
         }
 
         #textarea {
-            border: none;
+            /* border: none; */
+            max-height: 150px;
+            min-height: 150px;
+            max-width: 370px;
+            min-width:370px;
             outline: none;
-            height: 100%;
-            width: 100%;
             letter-spacing: 0.8px;
             font-size: 18px;
         }
 
         .real-time {
             position: absolute;
-            bottom: 20px;
-            right: 20px;
+            bottom:5px;
+            right: 15px;
         }
 
     </style>
@@ -52,6 +51,7 @@
             <div class="start-typing">
                 <textarea id="textarea" maxlength="250" placeholder="start-typing"></textarea>
                 <p class="real-time"><span class="current">0</span> / <span class="limit">250</span></p>
+                 <span class="error" style="display: none ;">You're reached maxChart!</span>
              </div>
         </section>
     </main>
@@ -66,7 +66,9 @@
 
         if (displayTexts >= 250) {
             border.style.borderColor = 'red';
-        } return;
+            document.querySelector('.error').style = 'display:block;color:red'
+        
+        }
     }) 
 
     </script>
