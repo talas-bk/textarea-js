@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textarea</title>
+</head>
+<body>
+
+    <style>
+          * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .textarea {
+            margin: 20px;
+        }
+
+        .start-typing {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 450px;
+            height: 200px;
+            padding: 15px;
+            border: 1px solid black;
+            border-radius: 10px;
+            width: min(50%,70rem);
+        }
+
+        #textarea {
+            border: none;
+            outline: none;
+            height: 100%;
+            width: 100%;
+            letter-spacing: 0.8px;
+            font-size: 18px;
+        }
+
+        .real-time {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+
+    </style>
+
+    <main style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+            <div class="start-typing">
+                <textarea id="textarea" maxlength="250" placeholder="start-typing"></textarea>
+                <p class="real-time"><span class="current">0</span> / <span class="limit">250</span></p>
+             </div>
+        </section>
+    </main>
+    <script> 
+        const current = document.querySelector('.current');
+        const textarea = document.getElementById('textarea');
+        const border = document.querySelector('.start-typing');
+
+    textarea.addEventListener('input', function() {
+        const displayTexts = textarea.value.length;
+        current.textContent = displayTexts;
+
+        if (displayTexts >= 250) {
+            border.style.borderColor = 'red';
+        } return;
+    }) 
+
+    </script>
+</body>
+</html>
